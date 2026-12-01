@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  my·mo INT-01 Employee Master Data - XML structure (SAP Integration Suite / CPI)
+  Mirrors the my·mo employee CSV (11 columns, same order).
+  Empty optional values are allowed (CSV columns are always present).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:element name="MyMoEmployeeMasterData">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Employee" minOccurs="1" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <!-- 1. Required, unique employee ID -->
+              <xs:element name="personal_number">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                    <xs:maxLength value="20"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 2-3. Names, max 100 characters, optional -->
+              <xs:element name="first_name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="last_name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 4. Optional street and house number -->
+              <xs:element name="street_number" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 5. Required postal code, digits only -->
+              <xs:element name="postal_code" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[0-9]+"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 6. Optional city -->
+              <xs:element name="city" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 7. Optional ISO-2 country code -->
+              <xs:element name="country" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[A-Z]{2}"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 8. Optional site ID (integer, empty = main site) -->
+              <xs:element name="site_id" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[0-9]*"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 9. Optional exception code (integer, empty = 0) -->
+              <xs:element name="exception_code" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="[0-9]*"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 10. Optional resignation date (yyyy-MM-dd or empty) -->
+              <xs:element name="resignation_date" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="([0-9]{4}-[0-9]{2}-[0-9]{2})?"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <!-- 11. Optional activation date (yyyy-MM-dd or empty) -->
+              <xs:element name="activation_date" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:pattern value="([0-9]{4}-[0-9]{2}-[0-9]{2})?"/>
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+    <!-- personal_number must be unique in the file (rule V2) -->
+    <xs:unique name="UniquePersonalNumber">
+      <xs:selector xpath="Employee"/>
+      <xs:field xpath="personal_number"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

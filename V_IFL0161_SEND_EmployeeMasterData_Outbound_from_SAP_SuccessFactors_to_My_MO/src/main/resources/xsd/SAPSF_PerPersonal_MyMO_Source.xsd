@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Source for CPI Message Mapping. Matches the SuccessFactors OData V2
+     adapter XML for the PerPersonal query with direct employment navigation.
+     This schema describes the incoming data, not the MyMO target rules. --><xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="unqualified">
+
+  <xs:element name="PerPersonal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" name="PerPersonal" type="PersonalRecordType"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="PersonalRecordType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="firstName" type="xs:string"/>
+      <xs:element minOccurs="0" name="lastName" type="xs:string"/>
+      <xs:element minOccurs="0" name="personNav" type="PersonNavigationType"/>
+      <xs:element minOccurs="0" name="endDate" type="xs:dateTime"/>
+      <xs:element name="personIdExternal" type="xs:string"/>
+      <xs:element name="startDate" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PersonNavigationType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PerPerson" type="PersonType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="PersonType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="employmentNav" type="EmploymentNavigationType"/>
+      <xs:element minOccurs="0" name="homeAddressNavDEFLT" type="AddressNavigationType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EmploymentNavigationType">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="EmpEmployment" type="EmploymentType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EmploymentType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="jobInfoNav" type="JobNavigationType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="JobNavigationType">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="EmpJob" type="JobType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="JobType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="employeeClass" type="xs:string"/>
+      <xs:element minOccurs="0" name="company" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AddressNavigationType">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="PerAddressDEFLT" type="AddressType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AddressType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="country" type="xs:string"/>
+      <xs:element minOccurs="0" name="zipCode" type="xs:string"/>
+      <xs:element minOccurs="0" name="city" type="xs:string"/>
+      <xs:element minOccurs="0" name="address1" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

@@ -1,0 +1,5 @@
+#Store metainfo properties
+#Tue Dec 01 10:47:30 UTC 2026
+description=Daily full load of Swiss employees from SuccessFactors EC to my-mo using POST /companies/employees with raw CSV.
+source=SAP_SuccessFactors
+target=MyMO
